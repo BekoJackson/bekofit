@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* ========== iOS 14.6 Specific Fixes ========== */
+
+/* Fix for 100vh on iOS Safari (addresses the bottom bar issue) */
+:root {
+  --vh: 1vh;
+  
+  /* iOS Safe Area Variables */
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  direction: rtl;
+  background-color: #f9fafb;
+  
+  /* iOS 14.6 specific - prevent rubber banding */
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  
+  /* Prevent text size adjust on orientation change */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Prevent callout, selection, and highlight on iOS */
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Allow text selection for inputs */
+input, textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+
+/* iOS 14.6: Fix input zoom - must be 16px minimum */
+input, textarea, select {
+  font-size: 16px !important;
+  border-radius: 12px;
+}
+
+/* iOS fix for sticky hover states */
+@media (hover: none) {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  button:hover, .btn:hover {
+    /* Reset hover on touch devices */
+    opacity: 1;
+  }
+  
+  button:active, .btn:active {
+    opacity: 0.7;
+    transition: opacity 0.1s;
+  }
+}
+
+/* ========== App Structure ========== */
+
+#root {
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  position: relative;
+}
+
+/* Custom scrollbar hide */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth transitions */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Input number arrows removal */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* RTL Support */
+html {
+  direction: rtl;
+}
+
+/* iOS Safe Area */
+.pb-safe {
+  padding-bottom: calc(var(--safe-area-inset-bottom, 0px) + 5rem);
+}
+
+.ios-scroll-fix {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-content-fix {
+  padding-bottom: 120px; /* Extra space for iOS home indicator */
+}
+
+/* ========== Animations ========== */
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Animation Classes */
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.4s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* ========== Component Styles ========== */
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile touch feedback */
+.touch-feedback {
+  transition: transform 0.1s ease;
+}
+.touch-feedback:active {
+  transform: scale(0.97);
+}
+
+/* Bottom navigation shadow refinement */
+.nav-shadow {
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* iOS 14.6 specific: Fix bottom nav area */
+.fixed.bottom-0 {
+  padding-bottom: var(--safe-area-inset-bottom, 0px);
+}
+
+/* Prevent text overflow */
+.text-overflow-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Smooth page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* ========== iOS 14.6 Specific Bug Fixes ========== */
+
+/* Fix: iOS 14.6 doesn't properly update position:fixed elements */
+.fixed {
+  will-change: transform;
+}
+
+/* Fix: Prevent double tap zoom */
+button, a, .clickable {
+  touch-action: manipulation;
+}
+
+/* Fix: iOS 14.6 text rendering in buttons */
+button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Fix: iOS 14.6 border-radius bug with overflow */
+.rounded-3xl, .rounded-2xl, .rounded-xl {
+  position: relative;
+  z-index: 0;
+}
+
+/* Fix for iOS 14.6 gradient rendering */
+.bg-gradient-to-r,
+.bg-gradient-to-l,
+.bg-gradient-to-br,
+.bg-gradient-to-bl {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ensure SVG render correctly on iOS 14.6 */
+svg {
+  position: relative;
+  z-index: 0;
+}
+
+/* Fix for modal overlays on iOS */
+.fixed.inset-0 {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  height: calc(var(--vh, 1vh) * 100);
+}
